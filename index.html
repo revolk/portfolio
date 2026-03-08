@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramy Al Turkey — Full Stack & Flutter Engineer</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ░░ PRELOADER ░░ -->
+<div id="preloader">
+  <div class="pre-inner">
+    <div class="pre-bar-wrap"><div class="pre-bar"></div></div>
+    <span class="pre-pct">0</span>
+    <span class="pre-label">// initializing system</span>
+  </div>
+</div>
+
+<!-- ░░ CURSOR ░░ -->
+<div id="c-dot"></div>
+<div id="c-ring"></div>
+<div id="c-trail"></div>
+<div id="c-label"></div>
+
+<!-- ░░ CANVAS ░░ -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- ░░ SCROLL PROGRESS ░░ -->
+<div id="scroll-progress"></div>
+
+<!-- ══════════════════════════
+     NAVBAR
+══════════════════════════ -->
+<nav id="nav">
+  <a href="#home" class="nav-logo">
+    <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+      <rect x="1" y="1" width="32" height="32" rx="8" stroke="var(--a1)" stroke-width="1.5"/>
+      <text x="17" y="23" text-anchor="middle" fill="var(--a1)" font-family="Bebas Neue" font-size="15" letter-spacing="1">RT</text>
+    </svg>
+    <span>Ramy Al Turkey</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#testimonials">Clients</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <button id="theme-toggle" aria-label="Toggle theme">
+      <span id="theme-icon">🌙</span>
+    </button>
+    <a href="#contact" class="nav-hire">
+      <span>Hire Me</span>
+      <svg width="13" height="13" viewBox="0 0 13 13"><path d="M2 6.5h9M6.5 2l4.5 4.5-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════
+     SIDE DRAWER
+══════════════════════════ -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <div class="drawer-brand">
+      <svg width="28" height="28" viewBox="0 0 34 34" fill="none">
+        <rect x="1" y="1" width="32" height="32" rx="8" stroke="var(--a1)" stroke-width="1.5"/>
+        <text x="17" y="23" text-anchor="middle" fill="var(--a1)" font-family="Bebas Neue" font-size="14" letter-spacing="1">RT</text>
+      </svg>
+      <span>Navigation</span>
+    </div>
+    <button class="drawer-close" id="drawerClose">
+      <svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="#home"         class="drw-link" data-num="00">Home</a>
+    <a href="#about"        class="drw-link" data-num="01">About</a>
+    <a href="#skills"       class="drw-link" data-num="02">Skills</a>
+    <a href="#projects"     class="drw-link" data-num="03">Work</a>
+    <a href="#services"     class="drw-link" data-num="04">Services</a>
+    <a href="#experience"   class="drw-link" data-num="05">Experience</a>
+    <a href="#testimonials" class="drw-link" data-num="06">Clients</a>
+    <a href="#contact"      class="drw-link" data-num="07">Contact</a>
+  </nav>
+  <div class="drawer-footer">
+    <a href="#contact" class="drw-cta">Hire Me →</a>
+    <div class="drw-socials">
+      <a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Twitter</a>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════════════════════
+     HERO
+══════════════════════════ -->
+<section id="home" class="hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-left">
+    <div class="hero-available">
+      <span class="avail-dot"></span>
+      Available for hire — Mar 2026
+    </div>
+    <h1 class="hero-name">
+      <span class="line-wrap"><em class="line">Ramy</em></span>
+      <span class="line-wrap"><em class="line gradient-text">Al Turkey</em></span>
+    </h1>
+    <p class="hero-role"><span id="morph-text">Full Stack Engineer</span></p>
+    <p class="hero-bio">I architect and ship end-to-end web & mobile products —<br/>from scalable APIs to interfaces people love.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-cta" data-magnetic>
+        <span>View My Work</span><div class="btn-fill"></div>
+      </a>
+      <a href="#contact" class="btn-ghost" data-magnetic><span>Get In Touch</span></a>
+      <a href="cv-ramy-alturkey.pdf" download class="btn-ghost" data-magnetic>
+        <svg width="14" height="14" viewBox="0 0 14 14" style="margin-right:6px"><path d="M7 9.5L3.5 6H6V1h2v5h2.5L7 9.5zM1 11.5h12V13H1v-1.5z" fill="currentColor"/></svg>
+        <span>Download CV</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card" id="heroCard">
+      <div class="hc-glow"></div>
+      <div class="hc-avatar">
+        <div class="avatar-ring"></div>
+        <div class="avatar-img">👨‍💻</div>
+      </div>
+      <div class="hc-name">Ramy Al Turkey</div>
+      <div class="hc-title">Full Stack · Flutter Engineer</div>
+      <div class="hc-stats">
+        <div class="hcs"><strong>3+</strong><span>Years</span></div>
+        <div class="hcs-div"></div>
+        <div class="hcs"><strong>20+</strong><span>Projects</span></div>
+        <div class="hcs-div"></div>
+        <div class="hcs"><strong>15+</strong><span>Clients</span></div>
+      </div>
+      <div class="hc-stack">
+        <span>React</span><span>Node</span><span>Flutter</span><span>Dart</span>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="hs-line"></div><span>scroll</span>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ MARQUEE ░░ -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>React</span><span class="dot-sep">·</span>
+    <span>Node.js</span><span class="dot-sep">·</span>
+    <span>Flutter</span><span class="dot-sep">·</span>
+    <span>Dart</span><span class="dot-sep">·</span>
+    <span>MongoDB</span><span class="dot-sep">·</span>
+    <span>TypeScript</span><span class="dot-sep">·</span>
+    <span>Express</span><span class="dot-sep">·</span>
+    <span>REST APIs</span><span class="dot-sep">·</span>
+    <span>Firebase</span><span class="dot-sep">·</span>
+    <span>Full Stack</span><span class="dot-sep">·</span>
+    <span>Mobile Dev</span><span class="dot-sep">·</span>
+    <span>React</span><span class="dot-sep">·</span>
+    <span>Node.js</span><span class="dot-sep">·</span>
+    <span>Flutter</span><span class="dot-sep">·</span>
+    <span>Dart</span><span class="dot-sep">·</span>
+    <span>MongoDB</span><span class="dot-sep">·</span>
+    <span>TypeScript</span><span class="dot-sep">·</span>
+    <span>Firebase</span><span class="dot-sep">·</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     ABOUT
+══════════════════════════ -->
+<section id="about" class="about section-pad">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <span class="eyebrow">// 01 — About Me</span>
+        <h2 class="sec-title">Engineer<br/><span class="gradient-text">by logic.</span><br/>Designer<br/><span class="outline-text">by heart.</span></h2>
+      </div>
+      <div class="about-right reveal" data-delay="150">
+        <p class="about-para">I'm a Full Stack & Mobile Engineer who doesn't just write code — I craft digital experiences. From complex REST APIs to beautiful Flutter apps, I bridge backend power with stunning interfaces.</p>
+        <p class="about-para" style="margin-top:18px">Whether it's a React web app, a Node.js microservice, or a cross-platform Flutter app — I own the full stack and obsess over every pixel, every ms of performance.</p>
+        <div class="about-kpis">
+          <div class="kpi reveal" data-delay="0"><strong>3+</strong><span>Years Exp.</span></div>
+          <div class="kpi reveal" data-delay="80"><strong>20+</strong><span>Projects</span></div>
+          <div class="kpi reveal" data-delay="160"><strong>15+</strong><span>Clients</span></div>
+          <div class="kpi reveal" data-delay="240"><strong>∞</strong><span>Coffee ☕</span></div>
+        </div>
+        <div class="about-tags">
+          <span class="atag">React.js</span><span class="atag">Node.js</span>
+          <span class="atag">Flutter</span><span class="atag">Dart</span>
+          <span class="atag">MongoDB</span><span class="atag">Express</span>
+          <span class="atag">TypeScript</span><span class="atag">Firebase</span>
+          <span class="atag">REST APIs</span><span class="atag">UI/UX</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ STATS ░░ -->
+<div class="stats-section">
+  <div class="stats-inner container">
+    <div class="stat-block reveal" data-delay="0"><strong class="stat-num" data-target="3" data-suffix="+">0</strong><span class="stat-label">Years Experience</span></div>
+    <div class="stat-div"></div>
+    <div class="stat-block reveal" data-delay="80"><strong class="stat-num" data-target="20" data-suffix="+">0</strong><span class="stat-label">Projects Shipped</span></div>
+    <div class="stat-div"></div>
+    <div class="stat-block reveal" data-delay="160"><strong class="stat-num" data-target="15" data-suffix="+">0</strong><span class="stat-label">Happy Clients</span></div>
+    <div class="stat-div"></div>
+    <div class="stat-block reveal" data-delay="240"><strong class="stat-num" data-target="1200" data-suffix="+">0</strong><span class="stat-label">GitHub Commits</span></div>
+    <div class="stat-div"></div>
+    <div class="stat-block reveal" data-delay="320"><strong class="stat-num" data-target="99" data-suffix="%">0</strong><span class="stat-label">Client Satisfaction</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     SKILLS
+══════════════════════════ -->
+<section id="skills" class="skills section-pad">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">// 02 — Tech Stack</span>
+      <h2 class="sec-title">What I Build<br/><span class="gradient-text">Things With</span></h2>
+    </div>
+
+    <!-- Zone 1: bars + orbs side by side -->
+    <div class="skills-wrap">
+      <div class="skills-col reveal">
+        <div class="skill-item" data-pct="92"><div class="si-top"><span class="si-name">Dart</span><span class="si-pct">92%</span></div><div class="si-track"><div class="si-fill" style="--bar-color:var(--dart)"></div></div></div>
+        <div class="skill-item" data-pct="90"><div class="si-top"><span class="si-name">Flutter</span><span class="si-pct">90%</span></div><div class="si-track"><div class="si-fill" style="--bar-color:var(--teal)"></div></div></div>
+        <div class="skill-item" data-pct="95"><div class="si-top"><span class="si-name">HTML & CSS</span><span class="si-pct">95%</span></div><div class="si-track"><div class="si-fill"></div></div></div>
+        <div class="skill-item" data-pct="85"><div class="si-top"><span class="si-name">React.js</span><span class="si-pct">85%</span></div><div class="si-track"><div class="si-fill"></div></div></div>
+        <div class="skill-item" data-pct="88"><div class="si-top"><span class="si-name">JavaScript (ES6+)</span><span class="si-pct">88%</span></div><div class="si-track"><div class="si-fill"></div></div></div>
+        <div class="skill-item" data-pct="80"><div class="si-top"><span class="si-name">Node.js & Express</span><span class="si-pct">80%</span></div><div class="si-track"><div class="si-fill"></div></div></div>
+        <div class="skill-item" data-pct="75"><div class="si-top"><span class="si-name">MongoDB</span><span class="si-pct">75%</span></div><div class="si-track"><div class="si-fill"></div></div></div>
+        <div class="skill-item" data-pct="68"><div class="si-top"><span class="si-name">TypeScript</span><span class="si-pct">68%</span></div><div class="si-track"><div class="si-fill"></div></div></div>
+      </div>
+      <div class="orb-grid reveal" data-delay="100">
+        <div class="orb" style="--c:#61dafb"><span class="orb-icon">⚛️</span><span class="orb-n">React</span></div>
+        <div class="orb" style="--c:#f7df1e"><span class="orb-icon">⚡</span><span class="orb-n">JS</span></div>
+        <div class="orb" style="--c:#3178c6"><span class="orb-icon">🔷</span><span class="orb-n">TypeScript</span></div>
+        <div class="orb" style="--c:#68a063"><span class="orb-icon">🟢</span><span class="orb-n">Node.js</span></div>
+        <div class="orb" style="--c:#54c5f8"><span class="orb-icon">💙</span><span class="orb-n">Flutter</span></div>
+        <div class="orb" style="--c:#00b4ab"><span class="orb-icon">🎯</span><span class="orb-n">Dart</span></div>
+        <div class="orb" style="--c:#4db33d"><span class="orb-icon">🍃</span><span class="orb-n">MongoDB</span></div>
+        <div class="orb" style="--c:#f6820d"><span class="orb-icon">🔥</span><span class="orb-n">Firebase</span></div>
+        <div class="orb" style="--c:#f05032"><span class="orb-icon">🐙</span><span class="orb-n">Git</span></div>
+      </div>
+    </div>
+
+    <!-- Zone 2: Flutter & Dart — cinematic full-width showcase -->
+    <div class="flutter-showcase reveal" data-delay="80">
+      <div class="fshow-glow"></div>
+
+      <div class="fshow-left">
+        <div class="fshow-badge">
+          <span class="fshow-dot"></span>
+          Expert Level · Cross-Platform
+        </div>
+        <h3 class="fshow-title">Flutter <span>&</span> Dart</h3>
+        <p class="fshow-desc">One codebase. iOS, Android, Web — all at once. I build high-performance mobile apps with pixel-perfect UIs, complex animations, and production-ready architecture.</p>
+        <div class="fshow-pills">
+          <span>Riverpod</span><span>Bloc</span><span>Firebase</span>
+          <span>Custom Animations</span><span>Clean Architecture</span><span>App Store</span>
+        </div>
+        <div class="fshow-platforms">
+          <div class="fsp">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.14-2.19 1.3-2.17 3.86.03 3.06 2.65 4.08 2.68 4.09-.03.06-.42 1.49-1.36 2.62M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" fill="currentColor"/></svg>
+            iOS
+          </div>
+          <div class="fsp">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M17.523 15.341L8 3H3l6.708 8.2L3 21h4l4.455-5.452L17.523 21H22L17.523 15.341zm-2.896-1.36l-1.257 1.54L7.03 4.538h2.575l5.022 9.443z" fill="currentColor"/></svg>
+            Android
+          </div>
+          <div class="fsp">
+            <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" fill="none"/><ellipse cx="12" cy="12" rx="4" ry="10" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M2 12h20" stroke="currentColor" stroke-width="1.5"/></svg>
+            Web
+          </div>
+        </div>
+      </div>
+
+      <div class="fshow-right">
+        <div class="fshow-code-win">
+          <div class="fcw-bar">
+            <span class="fcw-dot" style="background:#ff6060"></span>
+            <span class="fcw-dot" style="background:#ffbd2e"></span>
+            <span class="fcw-dot" style="background:#28c840"></span>
+            <span class="fcw-file">main.dart</span>
+          </div>
+          <pre class="fcw-code"><code><span class="c-kw">import</span> <span class="c-str">'package:flutter/material.dart'</span><span class="c-pu">;</span>
+
+<span class="c-kw">class</span> <span class="c-cl">PortfolioApp</span> <span class="c-kw">extends</span> <span class="c-cl">StatelessWidget</span> <span class="c-pu">{</span>
+  <span class="c-kw">const</span> <span class="c-cl">PortfolioApp</span><span class="c-pu">({</span><span class="c-kw">super</span><span class="c-pu">.</span>key<span class="c-pu">});</span>
+
+  <span class="c-an">@override</span>
+  <span class="c-cl">Widget</span> <span class="c-fn">build</span><span class="c-pu">(</span><span class="c-cl">BuildContext</span> context<span class="c-pu">)</span> <span class="c-pu">{</span>
+    <span class="c-kw">return</span> <span class="c-cl">MaterialApp</span><span class="c-pu">(</span>
+      title<span class="c-pu">:</span> <span class="c-str">'Ramy Al Turkey'</span><span class="c-pu">,</span>
+      theme<span class="c-pu">:</span> <span class="c-cl">ThemeData</span><span class="c-pu">(</span>
+        colorScheme<span class="c-pu">:</span> <span class="c-cl">ColorScheme</span><span class="c-pu">.</span><span class="c-fn">fromSeed</span><span class="c-pu">(</span>
+          seedColor<span class="c-pu">:</span> <span class="c-cl">Colors</span><span class="c-pu">.</span>blue<span class="c-pu">,</span>
+        <span class="c-pu">),</span>
+      <span class="c-pu">),</span>
+      home<span class="c-pu">:</span> <span class="c-kw">const</span> <span class="c-cl">HomeScreen</span><span class="c-pu">(),</span>
+    <span class="c-pu">);</span>
+  <span class="c-pu">}</span>
+<span class="c-pu">}</span></code></pre>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     PROJECTS
+══════════════════════════ -->
+<section id="projects" class="projects section-pad">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">// 03 — Selected Work</span>
+      <h2 class="sec-title">Projects That<br/><span class="gradient-text">Shipped.</span></h2>
+    </div>
+    <div class="proj-list">
+      <div class="proj-item reveal" data-delay="0">
+        <div class="pi-num">01</div>
+        <div class="pi-content">
+          <div class="pi-top"><h3 class="pi-title">Creative E-Commerce</h3><div class="pi-tags"><span>React</span><span>Node.js</span><span>MongoDB</span><span>Stripe</span></div></div>
+          <p class="pi-desc">Full-stack e-commerce platform with cart system, Stripe payments, and an animated storefront that converts.</p>
+          <div class="pi-foot"><a href="#" class="pi-link"><span>View Project</span> →</a><a href="#" class="pi-link pi-ghost">GitHub</a></div>
+        </div>
+        <div class="pi-visual"><div class="piv-inner p1"><div class="piv-glow"></div><span>🛒</span></div></div>
+      </div>
+      <div class="proj-item reveal" data-delay="80">
+        <div class="pi-num">02</div>
+        <div class="pi-content">
+          <div class="pi-top"><h3 class="pi-title">Flutter Delivery App</h3><div class="pi-tags"><span>Flutter</span><span>Dart</span><span>Firebase</span><span>Riverpod</span></div></div>
+          <p class="pi-desc">Cross-platform food delivery app for iOS & Android. Real-time tracking, custom animations, push notifications.</p>
+          <div class="pi-foot"><a href="#" class="pi-link"><span>View Project</span> →</a><a href="#" class="pi-link pi-ghost">GitHub</a></div>
+        </div>
+        <div class="pi-visual"><div class="piv-inner p2"><div class="piv-glow"></div><span>🚀</span></div></div>
+      </div>
+      <div class="proj-item reveal" data-delay="160">
+        <div class="pi-num">03</div>
+        <div class="pi-content">
+          <div class="pi-top"><h3 class="pi-title">Freelance Platform</h3><div class="pi-tags"><span>React</span><span>Express</span><span>Socket.io</span><span>MongoDB</span></div></div>
+          <p class="pi-desc">Advanced marketplace with real-time messaging via WebSockets, smart project matching, and payment escrow.</p>
+          <div class="pi-foot"><a href="#" class="pi-link"><span>View Project</span> →</a><a href="#" class="pi-link pi-ghost">GitHub</a></div>
+        </div>
+        <div class="pi-visual"><div class="piv-inner p3"><div class="piv-glow"></div><span>💼</span></div></div>
+      </div>
+      <div class="proj-item reveal" data-delay="240">
+        <div class="pi-num">04</div>
+        <div class="pi-content">
+          <div class="pi-top"><h3 class="pi-title">Finance Tracker App</h3><div class="pi-tags"><span>Flutter</span><span>Dart</span><span>Bloc</span><span>Hive</span></div></div>
+          <p class="pi-desc">Personal finance mobile app with beautiful charts, budget tracking, recurring transactions, and local-first storage.</p>
+          <div class="pi-foot"><a href="#" class="pi-link"><span>View Project</span> →</a><a href="#" class="pi-link pi-ghost">GitHub</a></div>
+        </div>
+        <div class="pi-visual"><div class="piv-inner p4"><div class="piv-glow"></div><span>📊</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     SERVICES
+══════════════════════════ -->
+<section id="services" class="services section-pad">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">// 04 — Services</span>
+      <h2 class="sec-title">What I Can<br/><span class="gradient-text">Do For You</span></h2>
+    </div>
+    <div class="srv-grid">
+      <div class="srv-card reveal" data-delay="0">
+        <div class="srv-front"><div class="srv-icon">🎨</div><h3 class="srv-title">Frontend Development</h3><p class="srv-desc">Pixel-perfect, responsive React UIs with smooth animations and blazing-fast performance.</p><div class="srv-tags"><span>React</span><span>CSS</span><span>Animation</span></div><div class="srv-hint">Hover for pricing →</div></div>
+        <div class="srv-back"><div class="srv-price">Starting at<strong>$800</strong></div><ul class="srv-list"><li>✓ Responsive design</li><li>✓ React components</li><li>✓ Animations</li><li>✓ Cross-browser tested</li><li>✓ 2 revision rounds</li></ul><a href="#contact" class="srv-cta">Get Started →</a></div>
+      </div>
+      <div class="srv-card srv-featured reveal" data-delay="100">
+        <div class="srv-badge">Most Popular</div>
+        <div class="srv-front"><div class="srv-icon">⚡</div><h3 class="srv-title">Full Stack Web App</h3><p class="srv-desc">End-to-end web app from database design to deployed product. React + Node.js + MongoDB.</p><div class="srv-tags"><span>React</span><span>Node.js</span><span>MongoDB</span></div><div class="srv-hint">Hover for pricing →</div></div>
+        <div class="srv-back"><div class="srv-price">Starting at<strong>$2,500</strong></div><ul class="srv-list"><li>✓ Full stack architecture</li><li>✓ REST API design</li><li>✓ Auth & security</li><li>✓ DB + hosting</li><li>✓ 3 months support</li></ul><a href="#contact" class="srv-cta">Get Started →</a></div>
+      </div>
+      <div class="srv-card reveal" data-delay="200">
+        <div class="srv-front"><div class="srv-icon">💙</div><h3 class="srv-title">Flutter Mobile App</h3><p class="srv-desc">Cross-platform iOS & Android apps with Flutter & Dart. One codebase, native performance.</p><div class="srv-tags"><span>Flutter</span><span>Dart</span><span>Firebase</span></div><div class="srv-hint">Hover for pricing →</div></div>
+        <div class="srv-back"><div class="srv-price">Starting at<strong>$3,000</strong></div><ul class="srv-list"><li>✓ iOS & Android</li><li>✓ Custom animations</li><li>✓ Firebase backend</li><li>✓ App Store submission</li><li>✓ 3 months support</li></ul><a href="#contact" class="srv-cta">Get Started →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     EXPERIENCE
+══════════════════════════ -->
+<section id="experience" class="experience section-pad">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">// 05 — Experience</span>
+      <h2 class="sec-title">The Road<br/><span class="gradient-text">So Far</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-line"><div class="tl-line-fill"></div></div>
+      <div class="tl-item tl-right">
+        <div class="tl-dot"></div>
+        <div class="tl-card"><div class="tl-date">2024 — Present</div><h3 class="tl-role">Senior Full Stack & Flutter Engineer</h3><div class="tl-company">Freelance / Remote</div><p class="tl-desc">Building web & mobile products for international clients. React, Node.js APIs, and Flutter cross-platform apps.</p><div class="tl-chips"><span>React</span><span>Node.js</span><span>Flutter</span><span>Dart</span></div></div>
+      </div>
+      <div class="tl-item tl-left">
+        <div class="tl-dot"></div>
+        <div class="tl-card"><div class="tl-date">2022 — 2024</div><h3 class="tl-role">Full Stack Developer</h3><div class="tl-company">Tech Startup · Cairo</div><p class="tl-desc">Led frontend for a SaaS platform (10k+ users). Built real-time dashboard and Flutter companion app.</p><div class="tl-chips"><span>React</span><span>Flutter</span><span>Socket.io</span><span>Express</span></div></div>
+      </div>
+      <div class="tl-item tl-right">
+        <div class="tl-dot"></div>
+        <div class="tl-card"><div class="tl-date">2021 — 2022</div><h3 class="tl-role">Frontend & Mobile Developer</h3><div class="tl-company">Digital Agency · Cairo</div><p class="tl-desc">Delivered 12+ web & mobile projects. Introduced Flutter at the agency, replacing React Native for 3 client apps.</p><div class="tl-chips"><span>React</span><span>Flutter</span><span>Dart</span><span>CSS</span></div></div>
+      </div>
+      <div class="tl-item tl-left">
+        <div class="tl-dot"></div>
+        <div class="tl-card"><div class="tl-date">2020 — 2021</div><h3 class="tl-role">Junior Developer</h3><div class="tl-company">Self-taught + Freelance</div><p class="tl-desc">Started the journey — MERN stack, first Flutter app, 5 client projects. Zero to full stack in under a year.</p><div class="tl-chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Flutter</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     TESTIMONIALS
+══════════════════════════ -->
+<section id="testimonials" class="testimonials section-pad">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">// 06 — Testimonials</span>
+      <h2 class="sec-title">What Clients<br/><span class="gradient-text">Say</span></h2>
+    </div>
+    <div class="testi-wrap">
+      <div class="testi-track" id="testiTrack">
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"Ramy delivered a full-stack application in 3 weeks that would've taken our team 3 months. Code quality was exceptional — clean, documented, scalable."</p><div class="testi-author"><div class="testi-avatar">AK</div><div class="testi-meta"><strong>Ahmed Khalil</strong><span>CEO · TechFlow Egypt</span></div></div></div>
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"Ramy built our Flutter app in record time. The animations are stunning and runs perfectly on both iOS and Android. Our users absolutely love it."</p><div class="testi-author"><div class="testi-avatar" style="background:linear-gradient(135deg,#54c5f8,#00b4ab)">SM</div><div class="testi-meta"><strong>Sara Mohammed</strong><span>PM · AppVentures Dubai</span></div></div></div>
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"The e-commerce platform Ramy built increased our conversion by 40%. His attention to UI detail and performance is unmatched. Will hire again."</p><div class="testi-author"><div class="testi-avatar" style="background:linear-gradient(135deg,#f5c842,#ff6a9b)">MH</div><div class="testi-meta"><strong>Mohamed Hassan</strong><span>Founder · ShopLocal</span></div></div></div>
+        <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote">"Ramy's code review saved our project. He found 3 security vulnerabilities and rewrote our API layer to be 5x faster. Brilliant engineer."</p><div class="testi-author"><div class="testi-avatar" style="background:linear-gradient(135deg,#5b9bff,#22c55e)">LP</div><div class="testi-meta"><strong>Lina Petrov</strong><span>CTO · DevScale Berlin</span></div></div></div>
+      </div>
+      <div class="testi-controls">
+        <button class="testi-btn" id="testPrev"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 4L6 9l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="testi-dots" id="testiDots"></div>
+        <button class="testi-btn" id="testNext"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 4l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     CONTACT
+══════════════════════════ -->
+<section id="contact" class="contact section-pad">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left reveal">
+        <span class="eyebrow">// 07 — Contact</span>
+        <h2 class="sec-title">Let's Build<br/><span class="gradient-text">Something</span><br/><span class="outline-text">Insane.</span></h2>
+        <p class="contact-blurb">Got a project? Need a full stack or Flutter engineer?<br/>Open to freelance & full-time opportunities.</p>
+        <div class="contact-channels">
+          <a href="mailto:ramy.alturkey@email.com" class="cc-item reveal" data-delay="0"><div class="cc-icon">✉️</div><div class="cc-txt"><span class="cc-lbl">Email</span><span class="cc-val">ramy.alturkey@email.com</span></div><svg class="cc-arr" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="https://wa.me/201000000000" target="_blank" class="cc-item reveal" data-delay="80"><div class="cc-icon">💬</div><div class="cc-txt"><span class="cc-lbl">WhatsApp</span><span class="cc-val">+20 100 000 0000</span></div><svg class="cc-arr" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="#" class="cc-item reveal" data-delay="160"><div class="cc-icon">💼</div><div class="cc-txt"><span class="cc-lbl">LinkedIn</span><span class="cc-val">linkedin.com/in/ramy-alturkey</span></div><svg class="cc-arr" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="#" class="cc-item reveal" data-delay="240"><div class="cc-icon">🐙</div><div class="cc-txt"><span class="cc-lbl">GitHub</span><span class="cc-val">github.com/ramy-alturkey</span></div><svg class="cc-arr" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="contact-right reveal" data-delay="120">
+        <form id="contactForm" class="cform" novalidate>
+          <div class="cform-row">
+            <div class="cf-field"><label>Name</label><input type="text" id="cf-name" placeholder="Your name" autocomplete="off"/><div class="cf-line"></div></div>
+            <div class="cf-field"><label>Email</label><input type="email" id="cf-email" placeholder="your@email.com" autocomplete="off"/><div class="cf-line"></div></div>
+          </div>
+          <div class="cf-field"><label>Subject</label><input type="text" id="cf-subject" placeholder="Project Inquiry" autocomplete="off"/><div class="cf-line"></div></div>
+          <div class="cf-field"><label>Message</label><textarea id="cf-msg" rows="5" placeholder="Tell me about your project..."></textarea><div class="cf-line"></div></div>
+          <button type="submit" class="btn-cta full-w" data-magnetic><span id="btn-send-txt">Send Message →</span><div class="btn-fill"></div></button>
+          <div class="cf-success" id="cfSuccess"><span>✓</span> Sent! I'll reply within 24 hours.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ FOOTER ░░ -->
+<footer>
+  <div class="container foot-inner">
+    <div class="foot-logo">
+      <svg width="26" height="26" viewBox="0 0 34 34" fill="none"><rect x="1" y="1" width="32" height="32" rx="8" stroke="var(--a1)" stroke-width="1.5"/><text x="17" y="23" text-anchor="middle" fill="var(--a1)" font-family="Bebas Neue" font-size="14" letter-spacing="1">RT</text></svg>
+      <span>Ramy Al Turkey</span>
+    </div>
+    <div class="foot-copy">© 2026 — Full Stack & Flutter Engineer · Built with obsession & ☕</div>
+    <div class="foot-socials">
+      <a href="#" class="foot-soc">GitHub</a>
+      <a href="#" class="foot-soc">LinkedIn</a>
+      <a href="#" class="foot-soc">Twitter</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ░░ WHATSAPP FLOAT ░░ -->
+<a href="https://wa.me/201000000000" target="_blank" id="wa-btn" aria-label="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+    <path d="M13 1C6.37 1 1 6.37 1 13c0 2.16.56 4.19 1.55 5.95L1 25l6.24-1.52A11.95 11.95 0 0013 25c6.63 0 12-5.37 12-12S19.63 1 13 1z" fill="#25D366"/>
+    <path d="M19.1 16.27c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.41-1.49-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01a1.1 1.1 0 00-.8.37c-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z" fill="white"/>
+  </svg>
+  <span class="wa-pulse"></span>
+</a>
+
+<!-- ░░ BACK TO TOP ░░ -->
+<button id="back-to-top" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 13V5M4 9l5-5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
