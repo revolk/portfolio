@@ -144,8 +144,10 @@ document.addEventListener('click', e => {
     drw.classList.add('open'); ov.classList.add('open'); hbg.classList.add('open');
     document.body.style.overflow='hidden';
     $$('.drw-link').forEach((l,i) => {
-      l.style.cssText='opacity:0;transform:translateX(18px)';
-      setTimeout(() => l.style.cssText='opacity:1;transform:translateX(0);transition:opacity .3s,transform .3s', 60+i*50);
+      l.style.cssText='opacity:0;transform:translateX(24px)';
+      setTimeout(() => {
+        l.style.cssText='opacity:1;transform:translateX(0);transition:opacity .4s cubic-bezier(.16,1,.3,1),transform .4s cubic-bezier(.16,1,.3,1)';
+      }, 80+i*55);
     });
   }
   function close() { drw.classList.remove('open'); ov.classList.remove('open'); hbg.classList.remove('open'); document.body.style.overflow=''; }
@@ -255,27 +257,31 @@ document.addEventListener('click', e => {
   if(!track||!dotsBox) return;
   const cards=$$('.testi-card',track), total=cards.length;
   let cur=0, timer;
-  const isMob=()=>innerWidth<=768;
+
   cards.forEach((_,i) => {
     const d=document.createElement('button');
     d.className='testi-dot'+(i===0?' active':'');
     d.addEventListener('click',()=>{go(i);restart();});
     dotsBox.appendChild(d);
   });
+
   function go(idx) {
     cur=((idx%total)+total)%total;
-    if(isMob()) cards.forEach((c,i)=>c.classList.toggle('active',i===cur));
-    else cards.forEach((c,i)=>{c.style.opacity=i===cur?'1':'.45';c.style.transform=i===cur?'translateY(-6px) scale(1.015)':'';c.style.transition='opacity .4s,transform .4s';});
+    cards.forEach((c,i)=>c.classList.toggle('active',i===cur));
     $$('.testi-dot',dotsBox).forEach((d,i)=>d.classList.toggle('active',i===cur));
   }
+
   function restart(){clearInterval(timer);timer=setInterval(()=>go(cur+1),4500);}
+
   $('#testPrev')?.addEventListener('click',()=>{go(cur-1);restart();});
   $('#testNext')?.addEventListener('click',()=>{go(cur+1);restart();});
   track.addEventListener('mouseenter',()=>clearInterval(timer));
   track.addEventListener('mouseleave',restart);
+
   let t0=0;
   track.addEventListener('touchstart',e=>{t0=e.touches[0].clientX;},{passive:true});
   track.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-t0;if(Math.abs(dx)>50){go(dx<0?cur+1:cur-1);restart();}});
+
   window.addEventListener('resize',()=>go(cur));
   go(0); restart();
 })();
@@ -521,6 +527,6 @@ document.addEventListener('click', e => {
 /* ═══ 24. CONSOLE SIGNATURE ══════════════ */
 console.log('%c 👨‍💻 Ramy Al Turkey ','background:linear-gradient(135deg,#5b9bff,#b06aff);color:#fff;font-weight:900;font-size:16px;padding:8px 20px;border-radius:8px');
 console.log('%c Full Stack & Flutter Engineer — available for hire','color:#5b9bff;font-size:12px');
-console.log('%c ramy.alturkey@email.com','color:#8892aa;font-size:11px');
+console.log('%c finalrevolk@gmail.com','color:#8892aa;font-size:11px');
 
 }); // end DOMContentLoaded
